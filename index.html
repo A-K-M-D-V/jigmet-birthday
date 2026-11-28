@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11111b">
+  <title>Jigmet's Birthday Mixtape ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #11111b;
+      --panel: #1b1b29;
+      --panel-light: #252538;
+      --cream: #fff6e7;
+      --muted: #a6a2b7;
+      --lime: #d8f56b;
+      --coral: #ff786d;
+      --lavender: #b6a4ff;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background:
+        radial-gradient(circle at 7% 4%, #34304d 0, transparent 31rem),
+        radial-gradient(circle at 100% 100%, #39202d 0, transparent 34rem),
+        var(--bg);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: .22;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    body.locked { overflow: hidden; }
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow: hidden;
+      background: #171525;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    .splash::before, .splash::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+    .splash::before { width: 70vw; height: 70vw; top: -35vw; left: -20vw; background: #ff786d; opacity: .3; }
+    .splash::after { width: 80vw; height: 80vw; right: -30vw; bottom: -40vw; background: #b6a4ff; opacity: .28; }
+    .splash.leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      width: min(880px, 100%);
+      min-height: min(570px, calc(100svh - 40px));
+      padding: clamp(25px, 5vw, 58px);
+      overflow: hidden;
+      border: 1px solid #ffffff1c;
+      border-radius: 30px;
+      background: #232236e8;
+      box-shadow: 0 30px 100px #00000070, inset 0 1px #ffffff16;
+      backdrop-filter: blur(20px);
+    }
+    .splash-copy { position: relative; z-index: 1; }
+    .splash-pet-wrap { position: relative; display: grid; place-items: center; align-self: end; min-height: 100%; }
+    .splash-kicker { color: var(--lime); font: 500 .7rem "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+    .splash h2 { max-width: 410px; margin: 18px 0 14px; font-size: clamp(2.8rem, 7vw, 5.8rem); line-height: .9; letter-spacing: -.1em; }
+    .splash h2 span { color: var(--coral); display: block; }
+    .splash p { max-width: 330px; margin: 0; color: var(--muted); line-height: 1.7; }
+    .reveal-button { margin-top: 28px; border: 0; border-radius: 12px; padding: 15px 20px; color: var(--bg); background: var(--lime); font-weight: 800; cursor: pointer; box-shadow: 0 12px 30px #d8f56b25; transition: transform .2s, box-shadow .2s; }
+    .reveal-button:hover { transform: translateY(-3px); box-shadow: 0 16px 34px #d8f56b38; }
+    .splash-pet { position: relative; z-index: 1; align-self: end; justify-self: center; width: min(100%, 390px); filter: drop-shadow(0 24px 25px #00000065); animation: petFloat 4s ease-in-out infinite; }
+    .pet-blob { position: absolute; z-index: 0; width: min(35vw, 330px); aspect-ratio: 1; border-radius: 47% 53% 60% 40%; background: var(--lavender); opacity: .92; transform: rotate(18deg); }
+    .paw { position: absolute; color: var(--coral); font-size: 2.5rem; opacity: .85; }
+    .paw.one { top: 15%; right: 13%; transform: rotate(18deg); } .paw.two { bottom: 13%; left: 5%; transform: rotate(-20deg); font-size: 1.8rem; }
+    .shell { opacity: 0; transform: translateY(20px); transition: opacity .8s ease .15s, transform .8s ease .15s; }
+    .shell.ready { opacity: 1; transform: none; }
+    button { font: inherit; }
+    .shell { width: min(1120px, calc(100% - 32px)); margin: auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .brand { display: flex; gap: 10px; align-items: center; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; color: var(--bg); background: var(--lime); transform: rotate(-8deg); }
+    .tag { color: var(--muted); font: 500 .7rem "DM Mono", monospace; letter-spacing: .13em; text-transform: uppercase; }
+    .live { display: flex; align-items: center; gap: 8px; color: var(--lime); font: 500 .72rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+    .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px var(--lime); animation: blink 1.4s ease-in-out infinite; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      align-items: center;
+      gap: clamp(32px, 7vw, 100px);
+      min-height: calc(100svh - 80px);
+      padding: 25px 0 70px;
+    }
+    .eyebrow { display: flex; gap: 12px; align-items: center; color: var(--coral); font: 500 .74rem "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--coral); }
+    h1 { max-width: 650px; margin: 22px 0 20px; color: var(--cream); font-size: clamp(3.4rem, 8vw, 7.5rem); line-height: .9; letter-spacing: -.09em; }
+    h1 span { color: var(--lime); display: block; }
+    .lead { max-width: 460px; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.75; }
+    .details { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0; }
+    .pill { padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; color: #d9d5e5; font: 500 .7rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .primary, .secondary { border: 0; border-radius: 13px; padding: 15px 19px; cursor: pointer; font-weight: 800; transition: transform .2s, box-shadow .2s, background .2s; }
+    .primary { color: var(--bg); background: var(--lime); box-shadow: 0 10px 28px #d8f56b20; }
+    .secondary { color: var(--cream); border: 1px solid var(--line); background: transparent; }
+    .primary:hover, .secondary:hover { transform: translateY(-3px); }
+    .primary:focus-visible, .secondary:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+    .note { margin-top: 22px; color: #716d81; font-size: .72rem; }
+
+    .record-stage { position: relative; min-height: min(540px, 70vw); display: grid; place-items: center; }
+    .record-stage::before { content: ""; position: absolute; width: 88%; aspect-ratio: 1; border: 1px solid #ffffff15; border-radius: 50%; box-shadow: 0 0 0 22px #ffffff04, 0 0 0 54px #ffffff03; }
+    .record { 
+      position: relative;
+      width: min(410px, 76vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle at 50% 50%, #191925 0 2px, #282735 3px 4px, #12121b 5px 8px);
+      box-shadow: 20px 30px 70px #00000070, inset 2px 2px 10px #ffffff18;
+      animation: spin 14s linear infinite;
+    }
+    .pet-photo { position: absolute; z-index: 1; bottom: 0; width: min(295px, 58vw); max-height: 92%; object-fit: contain; filter: drop-shadow(0 24px 18px #00000055); pointer-events: none; }
+    .record::before { content: ""; position: absolute; inset: 8%; border-radius: inherit; background: repeating-radial-gradient(circle, transparent 0 14px, #ffffff0b 15px 16px); }
+    .label { position: absolute; inset: 27%; display: grid; place-items: center; text-align: center; border-radius: 50%; color: var(--bg); background: var(--coral); box-shadow: inset 0 0 0 5px #ffb19c44; }
+    .label strong { display: block; font-size: clamp(1.3rem, 4vw, 2.2rem); line-height: .9; letter-spacing: -.1em; }
+    .label small { display: block; margin-top: 7px; font: 500 .55rem "DM Mono", monospace; letter-spacing: .09em; }
+    .label::after { content: ""; position: absolute; width: 17px; height: 17px; border: 4px solid var(--cream); border-radius: 50%; background: var(--bg); }
+    .sticker { position: absolute; display: grid; place-items: center; width: 106px; aspect-ratio: 1; border-radius: 50%; color: var(--bg); font-weight: 800; font-size: .76rem; line-height: 1.15; text-align: center; background: var(--lime); transform: rotate(13deg); box-shadow: 8px 13px 24px #00000035; }
+    .sticker.top { top: 2%; right: 3%; }
+    .sticker.bottom { left: 2%; bottom: 5%; width: 92px; color: var(--cream); background: var(--lavender); transform: rotate(-14deg); }
+    .needle { position: absolute; z-index: 2; top: 0; right: 7%; width: 10px; height: 48%; border-radius: 10px; background: var(--cream); transform: rotate(25deg); transform-origin: top center; box-shadow: 0 2px 10px #0008; }
+    .needle::before { content: ""; position: absolute; top: -9px; left: -11px; width: 30px; height: 30px; border-radius: 50%; background: var(--coral); }
+    .needle::after { content: ""; position: absolute; bottom: -7px; left: 1px; width: 8px; height: 16px; border-radius: 2px 2px 5px 5px; background: var(--cream); }
+
+    .footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 0 24px; color: #716d81; font: .68rem "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .equalizer { display: flex; align-items: end; gap: 3px; height: 17px; }
+    .equalizer i { display: block; width: 3px; height: 8px; border-radius: 4px; background: var(--lime); animation: bars .75s ease-in-out infinite alternate; }
+    .equalizer i:nth-child(2) { height: 14px; animation-delay: -.2s; } .equalizer i:nth-child(3) { height: 10px; animation-delay: -.4s; } .equalizer i:nth-child(4) { height: 17px; animation-delay: -.1s; }
+    #confetti { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+    .toast { position: fixed; z-index: 8; left: 50%; bottom: 24px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--cream); background: #252538ee; font-size: .82rem; opacity: 0; transform: translate(-50%, 15px); transition: .3s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes petFloat { 50% { transform: translateY(-10px) rotate(1deg); } }
+    @keyframes blink { 50% { opacity: .35; } }
+    @keyframes bars { to { transform: scaleY(.35); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 560px); }
+      .topbar { padding: 18px 0; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 28px; min-height: auto; padding: 35px 0 45px; }
+      h1 { margin-top: 17px; font-size: clamp(3.6rem, 17vw, 6rem); }
+      .record-stage { order: -1; min-height: 76vw; }
+      .record { width: min(330px, 72vw); }
+      .pet-photo { width: min(245px, 58vw); }
+      .sticker { width: 82px; font-size: .61rem; }
+      .sticker.bottom { width: 72px; }
+      .needle { right: 12%; }
+      .footer { padding-bottom: 18px; font-size: .59rem; }
+    }
+    @media (max-width: 650px) {
+      .splash-card { display: flex; flex-direction: column; min-height: min(680px, calc(100svh - 30px)); padding: 30px 25px 20px; text-align: center; }
+      .splash-copy { display: flex; flex-direction: column; align-items: center; order: 1; }
+      .splash-pet-wrap { order: 0; min-height: 0; flex: 1; width: 100%; }
+      .splash p { max-width: 300px; }
+      .splash-pet { width: min(280px, 72vw); order: -1; margin-bottom: -4px; }
+      .pet-blob { width: min(60vw, 260px); }
+      .splash h2 { margin: 12px 0; font-size: clamp(3.2rem, 15vw, 5rem); }
+      .reveal-button { width: min(100%, 300px); }
+    }
+    @media (max-width: 410px) { .live { display: none; } .actions > * { flex: 1; } .primary, .secondary { width: 100%; padding-inline: 10px; font-size: .8rem; } }
+  </style>
+</head>
+<body class="locked">
+  <section class="splash" id="splash" aria-label="Birthday welcome">
+    <div class="splash-card">
+      <div class="splash-copy">
+        <div class="splash-kicker">incoming: one very good day</div>
+        <h2>For the girl<br>who <span>loves paws.</span></h2>
+        <p>A tiny birthday broadcast is waiting for you, Jigmet. There’s a special friend, a special song, and a whole lot of love inside.</p>
+        <button class="reveal-button" id="revealButton">Open your surprise ✦</button>
+      </div>
+      <div class="splash-pet-wrap">
+        <div class="pet-blob"></div>
+        <span class="paw one">♥</span><span class="paw two">♥</span>
+        <img class="splash-pet" src="image.png" alt="A fluffy puppy with a blue bone tag">
+      </div>
+    </div>
+  </section>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span> birthday radio</div>
+      <div class="live">now playing · 29 nov</div>
+    </header>
+
+    <main class="hero">
+      <section aria-labelledby="title">
+        <div class="eyebrow">a special broadcast for you</div>
+        <h1 id="title">Happy birthday,<span>Jigmet.</span></h1>
+        <p class="lead">Press play on a brand-new year. More late-night laughs, wild ideas, tiny victories, and all the good things you’ve been waiting for.</p>
+        <div class="details">
+          <span class="pill">season 24</span>
+          <span class="pill">side a · your day</span>
+          <span class="pill">made with power of Turbo v2 engine </span>
+        </div>
+        <div class="actions">
+          <button class="primary" id="playButton">▶ Play your song</button>
+          <button class="secondary" id="wishButton">Make a wish ✦</button>
+        </div>
+        <p class="note" id="status">Turn the volume up — this one is yours.</p>
+      </section>
+
+      <section class="record-stage" aria-label="Birthday record player">
+        <div class="needle"></div>
+        <div class="record">
+          <div class="label"><div><strong>JIGMET</strong><small>HAPPY BIRTHDAY · 2026</small></div></div>
+        </div>
+        <img class="pet-photo" src="image.png" alt="A fluffy puppy celebrating Jigmet's birthday">
+        <div class="sticker top">LEVEL<br>24<br>UNLOCKED</div>
+        <div class="sticker bottom">GOOD<br>VIBES<br>ONLY</div>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>with lots of TURB0 V2 ENGING POWER 🦍</span>
+      <span class="equalizer" aria-label="music playing"><i></i><i></i><i></i><i></i></span>
+    </footer>
+  </div>
+  <div class="toast" id="toast">Wish sent into the universe ✦</div>
+  <audio id="music" loop preload="auto" playsinline>
+    <source src="1795890131760181.webm" type="audio/webm">
+  </audio>
+  <script>
+    const music = document.getElementById("music");
+    const splash = document.getElementById("splash");
+    const revealButton = document.getElementById("revealButton");
+    const shell = document.querySelector(".shell");
+    const playButton = document.getElementById("playButton");
+    const wishButton = document.getElementById("wishButton");
+    const status = document.getElementById("status");
+    const toast = document.getElementById("toast");
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let particles = [], playing = false;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + "px"; canvas.style.height = innerHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    addEventListener("resize", resize); resize();
+    music.muted = true;
+    function startMusic() {
+      music.muted = false;
+      music.play().then(() => {
+        playing = true; playButton.textContent = "❚❚ Pause the song"; status.textContent = "Now playing — made especially for Jigmet.";
+      }).catch(() => { status.textContent = "Tap again to start the birthday soundtrack."; });
+    }
+    revealButton.addEventListener("click", () => {
+      document.body.classList.remove("locked");
+      shell.classList.add("ready");
+      splash.classList.add("leaving");
+      startMusic();
+      setTimeout(() => splash.remove(), 850);
+    });
+    playButton.addEventListener("click", () => {
+      if (playing) { music.pause(); playing = false; playButton.textContent = "▶ Play your song"; status.textContent = "The record is paused — press play whenever you’re ready."; }
+      else startMusic();
+    });
+    wishButton.addEventListener("click", () => {
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+      burst();
+    });
+    function burst() {
+      const colors = ["#d8f56b", "#ff786d", "#b6a4ff", "#fff6e7"];
+      for (let i = 0; i < 120; i++) particles.push({ x: innerWidth / 2, y: innerHeight * .55, vx: (Math.random() - .5) * 13, vy: -Math.random() * 12 - 3, size: Math.random() * 6 + 3, color: colors[i % colors.length], life: 1, rotation: Math.random() * 6 });
+      if (!burst.running) { burst.running = true; draw(); }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => { p.x += p.vx; p.vy += .28; p.y += p.vy; p.vx *= .99; p.life -= .014; p.rotation += .15; ctx.save(); ctx.globalAlpha = p.life; ctx.translate(p.x, p.y); ctx.rotate(p.rotation); ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.8); ctx.restore(); });
+      if (particles.length) requestAnimationFrame(draw); else burst.running = false;
+    }
+  </script>
+</body>
+</html>
